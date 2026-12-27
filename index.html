@@ -650,7 +650,7 @@ function work(cat,skill){
   const list = cat==="all"?base:base.filter(p=>p.cat===cat);
   const count = c => c==="all"?base.length:base.filter(p=>p.cat===c).length;
   return `<div class="wrap">
-    <div class="page-top page-top-sm"><p>광고, AR·VR 전시, 애니메이션, 개인 작업을 모았습니다.</p></div>
+    <div class="page-top page-top-sm"></div>
     ${sk?`<div class="skill-banner"><span><b>${sk[1]}</b> 작업 ${base.length}개를 보고 있어요</span><a href="#/work">전체 보기</a></div>`:""}
     <div class="filters" role="group" aria-label="분류">
       ${CATS.map(([k,l])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${l}<sup>${count(k)}</sup></button>`).join("")}
