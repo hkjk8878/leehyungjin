@@ -388,6 +388,26 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
 .he-groups a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
 .he-groups a:hover{background-size:100% 1px}
 @media (max-width:640px){.he-reel{height:auto;aspect-ratio:1/1;min-height:0}.he-full{font-size:13px}.he-cap span{display:none}.he-intro{grid-template-columns:1fr;gap:18px;padding:32px 0 28px}.he-say{font-size:17px}.he-say br{display:none}.he-groups{grid-template-columns:1fr 1fr;gap:26px 20px}.he-groups li{font-size:15px;line-height:1.75}}
+
+.hf{padding:0 0 clamp(64px,7vw,104px)}
+.hf-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.hf-head h2{margin:0;font-size:clamp(20px,1.8vw,26px);font-weight:600;letter-spacing:-.03em}
+.hf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.6vw,24px) clamp(14px,1.4vw,20px)}
+.hf-card{display:block;color:inherit;text-decoration:none}
+.hf-media{position:relative;aspect-ratio:4/3;background:#111;overflow:hidden}
+.hf-media img,.hf-media video{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.hf-media video{opacity:0}
+.hf-card.play video{opacity:1}
+.hf-card:hover .hf-media img,.hf-card:hover .hf-media video{transform:scale(1.03)}
+.hf-txt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 0}
+.hf-txt b{font-size:16px;font-weight:600}
+.hf-txt span{font-size:14px;color:var(--muted);text-align:right}
+@media (max-width:640px){.hf-grid{grid-template-columns:1fr 1fr;gap:18px 12px}.hf-txt{flex-direction:column;gap:2px;padding-top:8px}.hf-txt b{font-size:14px}.hf-txt span{font-size:12px;text-align:left}
+.he-groups{grid-template-columns:1fr;gap:12px;padding:22px 0 36px}.he-groups>div{display:grid;grid-template-columns:64px 1fr;align-items:baseline}.he-groups h2{margin:0}.he-groups li{display:inline;font-size:14px;line-height:1.6}.he-groups li:not(:last-child):after{content:", "}}
+.grid-sub{margin:clamp(72px,8vw,112px) 0 24px;padding-top:24px;border-top:1px solid var(--line);font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.02em}
+.grid.grid-sm{--cols:4;grid-template-columns:repeat(var(--cols),1fr);row-gap:clamp(28px,3vw,40px)}
+@media (max-width:980px){.grid.grid-sm{--cols:3}}
+@media (max-width:640px){.grid.grid-sm{--cols:2}}
 </style>
 </head>
 <body>
@@ -401,7 +421,7 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
   </nav>
 </div></header>
 <main id="app"><noscript><div class="wrap" style="padding:80px 0"><h1 style="font-size:32px">Lee Hyungjin</h1><p>이 화면에서는 사이트가 작동하지 않아요. Safari나 Chrome 같은 웹 브라우저에서 열어주세요.</p></div></noscript></main>
-<footer><div class="wrap"><span>© 2026 Lee Hyungjin<small class="made">Built with Claude</small></span><a href="mailto:hkjk4613@naver.com">hkjk4613@naver.com</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Lee Hyungjin</span><a href="mailto:hkjk8878@gmail.com">hkjk8878@gmail.com</a></div></footer>
 
 <button class="totop" id="toTop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
@@ -570,6 +590,8 @@ function shortDate(s){
   return a.slice(0,4)===b.slice(0,4) ? `${a}–${b.slice(5)}` : `${a}–${b}`;
 }
 function gridCard(p){ return card(p,false); }
+function gridHTML(list){ const c=list.filter(p=>p.cat!=="personal"), m=list.filter(p=>p.cat==="personal");
+  return (c.length?`<div class="grid">${c.map(gridCard).join("")}</div>`:"")+(m.length?`${c.length?`<h2 class="grid-sub">개인 작업, R&amp;D</h2>`:""}<div class="grid grid-sm">${m.map(gridCard).join("")}</div>`:""); }
 function card(p,big){
   return `<a class="card${big?" big":""}" href="#/work/${p.id}">
     <div class="thumb">${p.cover?img(p.cover,p.title):ph(p,p.offline?"클라이언트 요청으로 비주얼 비공개":"",true)}${p.status?`<span class="badge">${p.status}</span>`:""}</div>
@@ -589,6 +611,10 @@ const HE_CL=[["abracadabra","ab","Abracadabra","예능 오프닝 시퀀스"],["s
 const HE_GR=[["AI",[["SM ReaLive","sm-realive"],["제주 메이즈랜드","jeju-maze-land"],["부천국제판타스틱영화제","bifan"],["예능 오프닝","abracadabra"]]],["3D",[["쿠쿠","cuckoo"],["마크앤로나","mark-and-lona"],["LG 디스플레이 광고","lg-display"],["현대로템 KTX VR","hyundai-rotem"],["애니메이션","supersun"]]],["영상, 2D",[["기업 교육 영상"],["유튜브"],["릴스"],["그래픽"]]],["앱",[["Figma와 AI로 만든 사내 앱"]]]];
 function initHE(){ const v=document.getElementById("heVid"); if(!v) return; let i=0; const cap=document.getElementById("heCap");
  v.addEventListener("ended",()=>{ i=(i+1)%HE_CL.length; const c=HE_CL[i]; v.src="vid/"+c[1]+".mp4"; v.poster="img/"+c[1]+"p.jpg"; const p=v.play(); if(p&&p.catch)p.catch(()=>{}); cap.href="#/work/"+c[0]; cap.innerHTML="<b>"+c[2]+"</b><span>"+c[3]+"</span>"; }); }
+const HF=[["lg-display","lg","광고 텍스처링"],["sm-realive","nv2","AR 콘텐츠 AI 비주얼"],["cuckoo","ck","3D 광고"],["bifan","bf","AR 전시"],["mark-and-lona","ml","3D 광고"],["abracadabra","ab","예능 오프닝 AI 영상"]];
+function initHF(){ document.querySelectorAll(".hf-card").forEach(c=>{ const v=c.querySelector("video"); const on=()=>{ if(!v.src) v.src=v.dataset.src; c.classList.add("play"); const p=v.play(); if(p&&p.catch)p.catch(()=>{}); }; const off=()=>{ c.classList.remove("play"); v.pause(); };
+  if(matchMedia("(hover:hover)").matches){ c.addEventListener("mouseenter",on); c.addEventListener("mouseleave",off); }
+  else { new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c); } }); }
 function home(){
   const reel = P.filter(p=>!p.offline).map(p=>`<a href="#/work/${p.id}"${p.cover?"":` class="reel-ph"`}>${p.cover?img(p.cover,p.title):`<div class="ph"><b>${p.title}</b><em>이미지 준비 중</em></div>`}<span>${p.title}</span></a>`).join("");
   return `<section class="he-reel fade">
@@ -604,12 +630,11 @@ function home(){
     <section class="he-groups">
       ${HE_GR.map(g=>`<div><h2>${g[0]}</h2><ul>${g[1].map(x=>`<li>${x[1]?`<a href="#/work/${x[1]}">${x[0]}</a>`:x[0]}</li>`).join("")}</ul></div>`).join("")}
     </section>
-    <div class="reel-wrap">
-      <button class="reel-btn reel-prev" id="reelPrev" aria-label="이전 작업들"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="reel" id="reel"><div class="reel-track">${reel.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ')}${reel}${reel.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ')}</div></div>
-      <button class="reel-btn reel-next" id="reelNext" aria-label="다음 작업들"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="reel-more"><a class="link-u" href="#/work">전체 작업 보기 ${icon.arr}</a></div>
+    <section class="hf">
+      <div class="hm-head hf-head"><h2>대표 작업</h2><a class="link-u" href="#/work">전체 작업 보기 ${icon.arr}</a></div>
+      <div class="hf-grid">${HF.map(f=>{const p=P.find(x=>x.id===f[0]);return `<a class="hf-card" href="#/work/${f[0]}"><div class="hf-media"><img src="img/${V[f[1]].p}.jpg" alt="" loading="lazy"${f[1]==="nv2"?' style="object-position:50% 8%"':""}><video${f[1]==="nv2"?' style="object-position:50% 8%"':""} data-src="vid/${f[1]}.mp4" muted loop playsinline preload="none"></video></div><div class="hf-txt"><b>${p.title}</b><span>${f[2]}</span></div></a>`}).join("")}</div>
+    </section>
+    <div class="reel-more" style="display:none"><a class="link-u" href="#/work">전체 작업 보기 ${icon.arr}</a></div>
   </div>`;
 }
 function initTiles(){
@@ -625,12 +650,12 @@ function work(cat,skill){
   const list = cat==="all"?base:base.filter(p=>p.cat===cat);
   const count = c => c==="all"?base.length:base.filter(p=>p.cat===c).length;
   return `<div class="wrap">
-    <div class="page-top page-top-sm"><p>광고, AR·VR 전시, 애니메이션, 개인 작업을 모았습니다.</p></div>
+    <div class="page-top page-top-sm"><p>클라이언트 작업 ${P.filter(p=>p.cat!=="personal").length}개, 개인 작업과 R&amp;D ${P.filter(p=>p.cat==="personal").length}개</p></div>
     ${sk?`<div class="skill-banner"><span><b>${sk[1]}</b> 작업 ${base.length}개를 보고 있어요</span><a href="#/work">전체 보기</a></div>`:""}
     <div class="filters" role="group" aria-label="분류">
       ${CATS.map(([k,l])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${l}<sup>${count(k)}</sup></button>`).join("")}
     </div>
-    <div class="grid" id="grid">${list.map(gridCard).join("")}</div>
+    <div id="grid">${gridHTML(list)}</div>
   </div>`;
 }
 
@@ -776,7 +801,7 @@ function contact(){
     <div class="page-top">
       <h1>감사합니다.</h1>
       <dl class="c-rows">
-        <div><dt>이메일</dt><dd><a href="mailto:hkjk4613@naver.com">hkjk4613@naver.com</a></dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:hkjk8878@gmail.com">hkjk8878@gmail.com</a></dd></div>
         <div><dt>전화</dt><dd><a href="tel:01029573383">010 2957 3383</a></dd></div>
         <div><dt>쇼릴</dt><dd><a href="${SHOWREEL}" target="_blank" rel="noopener">YouTube</a></dd></div>
         <div><dt>지역</dt><dd>인천, 대한민국</dd></div>
@@ -889,9 +914,9 @@ function route(){
     history.replaceState(null,"","#/work"+(qs.toString()?"?"+qs:""));
     app.querySelectorAll(".filters button").forEach(x=>x.setAttribute("aria-pressed",x===btn));
     const base=s?P.filter(p=>p.skills.includes(s)):P;
-    const list=c==="all"?base:base.filter(p=>p.cat===c); $("#grid").innerHTML=list.map(gridCard).join("");
+    const list=c==="all"?base:base.filter(p=>p.cat===c); $("#grid").innerHTML=gridHTML(list);
   });
-  initViewer(); initReel(); initTiles(); initHE();
+  initViewer(); initReel(); initTiles(); initHE(); initHF();
   const curP=a==="work"&&b?P.find(x=>x.id===b):null;
   const vimgs=[...app.querySelectorAll(".vw-slide img:not(.yt-bg), .vw-slide video")];
   const vkeys=vimgs.map(z=>z.dataset.k);
