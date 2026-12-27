@@ -611,7 +611,7 @@ const HE_CL=[["abracadabra","ab","Abracadabra","예능 오프닝 시퀀스"],["s
 const HE_GR=[["AI",[["SM ReaLive","sm-realive"],["제주 메이즈랜드","jeju-maze-land"],["부천국제판타스틱영화제","bifan"],["예능 오프닝","abracadabra"]]],["3D",[["쿠쿠","cuckoo"],["마크앤로나","mark-and-lona"],["LG 디스플레이 광고","lg-display"],["현대로템 KTX VR","hyundai-rotem"],["애니메이션","supersun"]]],["영상, 2D",[["기업 교육 영상"],["유튜브"],["릴스"],["그래픽"]]],["앱",[["Figma와 AI로 만든 사내 앱"]]]];
 function initHE(){ const v=document.getElementById("heVid"); if(!v) return; let i=0; const cap=document.getElementById("heCap");
  v.addEventListener("ended",()=>{ i=(i+1)%HE_CL.length; const c=HE_CL[i]; v.src="vid/"+c[1]+".mp4"; v.poster="img/"+c[1]+"p.jpg"; const p=v.play(); if(p&&p.catch)p.catch(()=>{}); cap.href="#/work/"+c[0]; cap.innerHTML="<b>"+c[2]+"</b><span>"+c[3]+"</span>"; }); }
-const HF=[["lg-display","lg","광고 텍스처링"],["sm-realive","nv2","AR 콘텐츠 AI 비주얼"],["cuckoo","ck","3D 광고"],["bifan","bf","AR 전시"],["mark-and-lona","ml","3D 광고"],["abracadabra","ab","예능 오프닝 AI 영상"]];
+const HF=[["sm-realive","nv2","AR 콘텐츠 AI 비주얼"],["bifan","bf","AR 전시"],["abracadabra","ab","예능 오프닝 AI 영상"],["cuckoo","ck","3D 광고"],["supersun","ss","애니메이션 레벨"],["mark-and-lona","ml","3D 광고"]];
 function initHF(){ document.querySelectorAll(".hf-card").forEach(c=>{ const v=c.querySelector("video"); const on=()=>{ if(!v.src) v.src=v.dataset.src; c.classList.add("play"); const p=v.play(); if(p&&p.catch)p.catch(()=>{}); }; const off=()=>{ c.classList.remove("play"); v.pause(); };
   if(matchMedia("(hover:hover)").matches){ c.addEventListener("mouseenter",on); c.addEventListener("mouseleave",off); }
   else { new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c); } }); }
@@ -650,7 +650,7 @@ function work(cat,skill){
   const list = cat==="all"?base:base.filter(p=>p.cat===cat);
   const count = c => c==="all"?base.length:base.filter(p=>p.cat===c).length;
   return `<div class="wrap">
-    <div class="page-top page-top-sm"><p>클라이언트 작업 ${P.filter(p=>p.cat!=="personal").length}개, 개인 작업과 R&amp;D ${P.filter(p=>p.cat==="personal").length}개</p></div>
+    <div class="page-top page-top-sm"><p>광고, AR·VR 전시, 애니메이션, 개인 작업을 모았습니다.</p></div>
     ${sk?`<div class="skill-banner"><span><b>${sk[1]}</b> 작업 ${base.length}개를 보고 있어요</span><a href="#/work">전체 보기</a></div>`:""}
     <div class="filters" role="group" aria-label="분류">
       ${CATS.map(([k,l])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${l}<sup>${count(k)}</sup></button>`).join("")}
