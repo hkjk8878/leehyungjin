@@ -396,7 +396,7 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
 .hf-media img,.hf-media video{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;transform:translateZ(0);backface-visibility:hidden}
 .hf-media video{transition:opacity .35s ease}
 .hf-media video{opacity:0}
-.hf-card.play video{opacity:1}
+.hf-card.hf-on video{opacity:1}
 .hf-txt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 0}
 .hf-txt b{font-size:16px;font-weight:600}
 .hf-txt span{font-size:14px;color:var(--muted);text-align:right}
@@ -610,7 +610,7 @@ const HE_GR=[["AI",[["SM ReaLive","sm-realive"],["제주 메이즈랜드","jeju-
 function initHE(){ const v=document.getElementById("heVid"); if(!v) return; let i=0; const cap=document.getElementById("heCap");
  v.addEventListener("ended",()=>{ i=(i+1)%HE_CL.length; const c=HE_CL[i]; v.src="vid/"+c[1]+".mp4"; v.poster="img/"+c[1]+"p.jpg"; const p=v.play(); if(p&&p.catch)p.catch(()=>{}); cap.href="#/work/"+c[0]; cap.innerHTML="<b>"+c[2]+"</b><span>"+c[3]+"</span>"; }); }
 const HF=[["sm-realive","nv2","AR 콘텐츠 AI 비주얼"],["bifan","bf","AR 전시"],["abracadabra","ab","예능 오프닝 AI 영상"],["cuckoo","ck","3D 광고"],["supersun","ss","애니메이션 레벨"],["mark-and-lona","ml","3D 광고"]];
-function initHF(){ document.querySelectorAll(".hf-card").forEach(c=>{ const v=c.querySelector("video"); const on=()=>{ if(!v.src) v.src=v.dataset.src; c.classList.add("play"); const p=v.play(); if(p&&p.catch)p.catch(()=>{}); }; const off=()=>{ c.classList.remove("play"); v.pause(); };
+function initHF(){ document.querySelectorAll(".hf-card").forEach(c=>{ const v=c.querySelector("video"); const on=()=>{ if(!v.src) v.src=v.dataset.src; c.classList.add("hf-on"); const p=v.play(); if(p&&p.catch)p.catch(()=>{}); }; const off=()=>{ c.classList.remove("hf-on"); v.pause(); };
   if(matchMedia("(hover:hover)").matches){ c.addEventListener("mouseenter",on); c.addEventListener("mouseleave",off); }
   else { new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.intersectionRatio>.6?on():off()),{threshold:[0,.6]}).observe(c); } }); }
 function home(){
