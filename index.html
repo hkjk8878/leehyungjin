@@ -13,14 +13,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("hj-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
   --bg:#FBFBFA; --surface:#F0F0EE; --ink:#111214; --text:#2A2C31; --muted:#4D5058; --faint:#6E727B;
   --line:#E3E3E0; --chip:#F0F0EE; --btn-bg:#111214; --btn-fg:#FFFFFF;
-  --display:"Instrument Sans","IBM Plex Sans KR",system-ui,sans-serif;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --display:"Noto Sans KR",system-ui,sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --pad:clamp(20px,4vw,64px);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -343,7 +343,7 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
 /* home: intro line + reel + selected work grid */
 .hm-intro{padding:clamp(48px,7vw,104px) 0 clamp(32px,4vw,48px)}
 .hm-name{margin:0 0 14px;font-size:15px;color:var(--muted);letter-spacing:.01em}
-.hm-line{margin:0;max-width:none;font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,4.2vw,60px);line-height:1.15;letter-spacing:-.035em;word-break:keep-all;max-width:18ch}
+.hm-line{margin:0;max-width:none;font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:600;font-size:clamp(30px,4.2vw,60px);line-height:1.15;letter-spacing:-.035em;word-break:keep-all;max-width:18ch}
 .hm-skills{display:grid;grid-template-columns:repeat(3,auto);width:fit-content;max-width:100%;gap:12px clamp(32px,4.5vw,64px);margin-top:var(--hm-gap);padding-top:var(--hm-gap);border-top:1px solid var(--line)}
 .hm-field{margin:14px 0 0;font-size:clamp(16px,1.6vw,20px);color:var(--muted);letter-spacing:-.01em}
 .hm-intro{--hm-gap:clamp(22px,2.6vw,34px)}
@@ -406,6 +406,13 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
 .grid.grid-sm{--cols:4;grid-template-columns:repeat(var(--cols),1fr);row-gap:clamp(28px,3vw,40px)}
 @media (max-width:980px){.grid.grid-sm{--cols:3}}
 @media (max-width:640px){.grid.grid-sm{--cols:2}}
+
+/* Noto Sans KR weights */
+h1,h2,h3,.p-head h1,.page-top h1,.cols h2,.hm-head h2,.grid-sub,.sec-head h2,.contact h1{font-weight:700}
+.he-id h1{font-weight:800;letter-spacing:-.04em}
+.he-say{font-weight:500}
+.he-groups h2{font-weight:700;color:var(--ink)}
+.card-meta b,.hf-txt b,.he-cap b,.tl b,.scope b,.pn b{font-weight:700}
 </style>
 </head>
 <body>
