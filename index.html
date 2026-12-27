@@ -616,7 +616,7 @@ function project(id){
   const p = P[i], prev = P[(i-1+P.length)%P.length], next = P[(i+1)%P.length];
   const slides = (p.gallery.length?p.gallery:[null]).concat(p.video&&p.gallery.length?["yt"]:[]);
   const slideHTML = slides.map((k,n)=>`<div class="vw-slide" aria-roledescription="slide" aria-label="${n+1} / ${slides.length}">
-      ${k==="yt"?`<a class="yt-card" href="${p.video}" target="_blank" rel="noopener">${img(p.cover,"","yt-bg")}<i>${icon.play}</i><b>공식 유튜브 영상 보기</b></a>`:k?media(k,`${p.title} ${n+1}`):ph(p,p.offline?"클라이언트 요청으로 비주얼은 대면 면접·오프라인 포트폴리오에서만 공개합니다":"최종 이미지·영상 준비 중")}
+      ${k==="yt"?`<a class="yt-card" href="${p.video}" target="_blank" rel="noopener">${img(p.cover,"","yt-bg")}<i>${icon.play}</i><b>공식 유튜브 영상</b></a>`:k?media(k,`${p.title} ${n+1}`):ph(p,p.offline?"클라이언트 요청으로 비주얼은 대면 면접·오프라인 포트폴리오에서만 공개합니다":"최종 이미지·영상 준비 중")}
     </div>`).join("");
   const multi = slides.length>1;
   return `<div class="wrap"><a class="back" href="#/work">← 작업 목록</a></div>
@@ -643,7 +643,7 @@ function project(id){
           ${p.org?`<dt>${p.org.includes("빅픽쳐")||p.org.includes("호크아이")?"진행":"구분"}</dt><dd>${p.org}</dd>`:""}
           ${p.award?`<dt>수상</dt><dd>${p.award}</dd>`:""}
           <dt>툴</dt><dd>${p.tools.join(", ")}</dd>
-          ${p.video?`<dt>영상</dt><dd><a class="ext" href="${p.video}" target="_blank" rel="noopener">공식 유튜브 영상 보기 ↗</a></dd>`:""}
+          ${p.video?`<dt>영상</dt><dd><a class="ext" href="${p.video}" target="_blank" rel="noopener">공식 유튜브 영상 ↗</a></dd>`:""}
           ${p.article?`<dt>기사</dt><dd><a class="ext" href="${p.article[0]}" target="_blank" rel="noopener">${p.article[1]} ↗</a></dd>`:""}
         </dl>
       </div>
