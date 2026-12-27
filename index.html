@@ -77,8 +77,8 @@ h1,h2,h3{color:var(--ink)}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 .card{display:block}
 .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--surface);border-radius:6px}
-.thumb img{width:100%;height:100%!important;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover .thumb img{transform:scale(1.03)}
+.thumb img{width:100%;height:100%!important;object-fit:cover;transition:opacity .3s}
+.card:hover .thumb img{opacity:.88}
 .card-meta{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
 .card-meta h3{margin:0 0 4px;font-size:18.5px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
 .card-meta .tags{font-size:14.5px;color:var(--muted);line-height:1.5}
@@ -265,7 +265,6 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
 .reel-track{display:flex;gap:14px;width:max-content;padding:0 2px}
 .reel a{position:relative;flex:none;height:clamp(200px,26vw,340px);border-radius:6px;overflow:hidden;background:var(--surface)}
 .reel img{height:100%!important;width:auto;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.reel a:hover img{transform:scale(1.04)}
 .reel span{position:absolute;left:12px;bottom:12px;font-size:13.5px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--bg);color:var(--ink);opacity:0;transform:translateY(6px);transition:all .25s}
 .reel a:hover span,.reel a:focus-visible span{opacity:1;transform:none}
 .reel a.reel-ph{aspect-ratio:4/3}
@@ -364,7 +363,6 @@ footer .made{display:block;margin-top:4px;font-size:13px;color:var(--faint)}
 .ht{display:block}
 .ht-media{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--surface)}
 .ht-media img,.ht-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.ht:hover .ht-media img,.ht:hover .ht-media video{transform:scale(1.03)}
 @media (max-width:760px){.hm-skills{grid-template-columns:1fr}.hm-grid{grid-template-columns:1fr}}
 
 .page-top-sm{padding-top:clamp(40px,6vw,88px)}
